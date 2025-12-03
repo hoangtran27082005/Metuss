@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.metuss.client.ui.FriendshipController"
+      spacing="20"
+      styleClass="dialog-background">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <children>
+
+        <Label text="👥 Quản lý bạn bè"
+               textAlignment="CENTER"
+               styleClass="dialog-title"/>
+        <Separator/>
+
+        <VBox spacing="14" VBox.vgrow="ALWAYS" styleClass="card">
+            <children>
+
+                <TabPane fx:id="friendshipTabs" VBox.vgrow="ALWAYS">
+                    <tabs>
+
+                        <Tab text="Bạn bè">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="12" right="12" bottom="12" left="12"/>
+                                    </padding>
+                                    <children>
+                                        <ListView fx:id="friendsList" prefHeight="300"/>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <Tab text="Lời mời kết bạn">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="12" right="12" bottom="12" left="12"/>
+                                    </padding>
+                                    <children>
+                                        <ListView fx:id="friendRequestsList" prefHeight="300"/>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                    </tabs>
+                </TabPane>
+
+            </children>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+
+            <Button fx:id="closeButton"
+                    text="Đóng"
+                    onAction="#closeDialog"
+                    styleClass="button-secondary"/>
+
+        </HBox>
+
+    </children>
+</VBox>
